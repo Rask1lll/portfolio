@@ -1,13 +1,86 @@
 @import "tailwindcss";
+@import "@fontsource-variable/onest";
 
-.projectCart {
-  box-shadow: rgba(43, 105, 251, 0.06) 0px 0px 1rem 1rem;
-  border-color: rgba(43, 105, 251, 0.12);
+/* Dela Gothic One: только кириллица и латиница. Полный пакет тянет ~170 КБ японских @font-face,
+   а его файлы подмножеств идут без unicode-range и перекрывают друг друга, поэтому объявлены здесь. */
+@font-face {
+  font-family: "Dela Gothic One";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Dela Gothic One";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.loading___left {
-  clip-path: polygon(0 0, 0% 100%, 50% 50%);
+@theme {
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-poster: "Dela Gothic One", "Onest Variable", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --color-ink: #150f36;
+  /* палитра страницы ниже hero (по референсу VIBEWEAR): почти чёрный фон, светло-серый текст,
+     лайм — главные плоскости и акценты, ультрамарин — второй цвет, оранжевый — точечно */
+  --color-coal: #111113;
+  --color-fog: #e6e5e1;
+  --color-lime: #b5dc3f;
+  --color-ultra: #4329c7;
+  --color-orange: #f75a1a;
+  --color-lilac: #cfc6f0;
+  --color-paper: #f5f2ff;
+  --color-accent: #b5dc3f;
+  --color-accent-ink: #1d1548;
 }
-.loading___right {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 98%, 51% 49%);
+
+html {
+  /* framer-motion useScroll считает смещения ленты проектов от нестатичного корня */
+  position: relative;
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* на лаймовых плашках лаймовое кольцо фокуса не видно: там оно чёрное */
+.focus-dark:focus-visible {
+  outline-color: var(--color-coal);
+  outline-offset: 4px;
+}
+
+/* В Dela Gothic One нет казахских букв (ә, ғ, қ, ң, ө, ү, һ): на казахском плотные заголовки
+   набираются жирным Onest, чтобы в одном слове не смешивались два шрифта. */
+html[lang="kk"] .font-poster {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .caret {
+    animation: none;
+  }
 }

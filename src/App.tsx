@@ -1,7 +1,10 @@
+import { LangProvider } from "./i18n";
 import PortfolioPage from "./pages/PortfolioPage";
 
-function App() {
-  return <PortfolioPage />;
+export default function App() {
+  return (
+    <LangProvider>
+      <PortfolioPage />
+    </LangProvider>
+  );
 }
-
-export default App;
